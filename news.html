@@ -59,6 +59,23 @@
     .news-item:first-of-type{border-top:0;padding-top:0}
     .news-date{display:block;font-size:12.5px;font-weight:900;color:var(--blue);margin-bottom:6px}
     .doc .news-item h2{margin-top:0}
+    .doc .news-item h3{font-size:16px;font-weight:900;color:var(--text);margin:28px 0 10px}
+    .doc .news-item a.ext{color:var(--blue);font-weight:900;text-decoration:underline;text-underline-offset:3px}
+    .doc .news-item a.ext:hover{opacity:.8}
+    .news-th{background:var(--light);font-weight:900}
+    .news-card{display:block;margin:22px 0 10px;padding:20px 22px;border:2px solid var(--blue);border-radius:14px;background:#f0f6ff;text-decoration:none;transition:background .2s}
+    .news-card:hover{background:#e2eeff}
+    .news-card small{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:4px}
+    .news-card strong{display:block;font-size:17px;font-weight:900;color:var(--blue);line-height:1.6}
+    .news-card span{display:block;font-size:12.5px;font-weight:700;color:#33415b;margin-top:6px;line-height:1.7}
+    .news-card.main{background:var(--blue);border-color:var(--blue)}
+    .news-card.main:hover{background:#0a3a8a}
+    .news-card.main small,.news-card.main span{color:rgba(255,255,255,.85)}
+    .news-card.main strong{color:#fff}
+    .news-links{list-style:none;padding:0;margin:0 0 14px}
+    .news-links li{padding:10px 0;border-bottom:1px solid var(--line);font-weight:700}
+    .news-links a{color:var(--blue);font-weight:900}
+    .news-note{font-size:12px;color:var(--muted);font-weight:700}
   </style>
 </head>
 <body>
@@ -83,10 +100,45 @@
         <article class="news-item" id="2026-12-08-space-manda">
           <time class="news-date" datetime="2026-12-08">2026年12月8日</time>
           <h2>比較サイト「スペース売却・M&A比較ナビ」にSpaceBatonが掲載されました</h2>
-          <p>この度、民泊・レンタルスペースの売却／M&amp;A仲介サービスを比較する情報サイト<a href="https://space-manda.com/">スペース売却・M&amp;A比較ナビ</a>に、当社が運営する「SpaceBaton（スペースバトン）」が掲載されました。</p>
+          <p>この度、民泊・レンタルスペースの売却／M&amp;A仲介サービスを比較する情報サイト<a class="ext" href="https://space-manda.com/">スペース売却・M&amp;A比較ナビ</a>に、当社が運営する「SpaceBaton（スペースバトン）」が掲載されました。</p>
           <p>同サイトでは、売り手の手数料率と最低報酬額、売却額100万円・1,000万円それぞれの手数料の実額、対応している業態、屋号を出さない非公開での打診の可否、貸主承諾の交渉支援、許認可の承継の段取りなど、22項目で12サービスを比較しています。</p>
           <p>SpaceBatonについては、最低報酬額（10万円・税別）と、レンタルスペース・民泊／簡易宿所・貸し会議室・レンタルスタジオ・自習室・レンタルサロンの6業態への対応が紹介されています。</p>
-          <p>詳しくは<a href="https://space-manda.com/companies/spacebaton/">SpaceBatonの紹介ページ</a>をご覧ください。</p>
+
+          <a class="news-card main" href="https://space-manda.com/companies/spacebaton/">
+            <small>スペース売却・M&amp;A比較ナビ</small>
+            <strong>▶ SpaceBatonの紹介ページを見る</strong>
+            <span>手数料・対応している業態・任せられる範囲を、同サイトの比較の項目にそって紹介しています。</span>
+          </a>
+          <a class="news-card" href="https://space-manda.com/">
+            <small>比較サイトのトップページ</small>
+            <strong>▶ スペース売却・M&amp;A比較ナビ</strong>
+            <span>民泊・レンタルスペースの売却・M&amp;A仲介12サービスを、22項目で比較しています。</span>
+          </a>
+
+          <h3>紹介ページに載っているSpaceBatonの内容</h3>
+          <table>
+            <tr><th>売り手の手数料</th><td>成約金額の10%（売り手・買い手それぞれ）</td></tr>
+            <tr><th>最低報酬</th><td>10万円（税別）</td></tr>
+            <tr><th>売却額100万円のとき</th><td>手数料10万円（手元に90万円）</td></tr>
+            <tr><th>売却額1,000万円のとき</th><td>手数料100万円</td></tr>
+            <tr><th>着手金・中間金</th><td>なし（掲載料・月額もなし）</td></tr>
+            <tr><th>対応している業態</th><td>レンタルスペース、民泊・簡易宿所、貸し会議室、レンタルスタジオ、レンタルサロン、自習室・コワーキング</td></tr>
+            <tr><th>任せられる範囲</th><td>屋号を出さない非公開の打診、貸主承諾の交渉支援、許認可の承継の段取り、成約後の引き継ぎ支援、無料査定</td></tr>
+          </table>
+          <p class="news-note">※ 2026年12月8日時点の同サイトの掲載内容を、当社が要約したものです。最新の内容は<a class="ext" href="https://space-manda.com/companies/spacebaton/">SpaceBatonの紹介ページ</a>でご確認ください。</p>
+
+          <h3>あわせてご覧ください</h3>
+          <ul class="news-links">
+            <li><a href="/space-sale-fee-comparison">相談先12社の手数料比較（当社がまとめた、最低報酬と実額の比較）</a></li>
+            <li><a href="/simulator">1分でわかる売却査定シミュレーター（登録不要）</a></li>
+            <li><a href="/rental-space-ma">レンタルスペースのM&amp;Aとは？仲介の選び方・費用・流れ</a></li>
+          </ul>
+
+          <a class="news-card main" href="/contact?role=sell" target="_blank" rel="noopener" data-cta="news-contact">
+            <small>完全成功報酬・売れるまで0円</small>
+            <strong>▶ 無料で売却の相談・査定をする</strong>
+            <span>「いくらで売れるか知りたいだけ」でも大丈夫です。屋号や場所を伏せたままご相談いただけます。</span>
+          </a>
         </article>
 
       </div>

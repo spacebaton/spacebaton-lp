@@ -398,6 +398,9 @@
           if(lo&&hi){
             var tf=sec.querySelector('[name="ご状況・ひとこと"]');
             if(tf&&!tf.value) tf.value='査定シミュレーターを利用しました（概算結果：'+Number(lo).toLocaleString('ja-JP')+'〜'+Number(hi).toLocaleString('ja-JP')+'万円）。詳しい査定を希望します。';
+          } else {
+            var tf2=sec.querySelector('[name="ご状況・ひとこと"]');
+            if(tf2&&!tf2.value) tf2.value='査定シミュレーターを利用しました（入力した数字だけでは概算が出ませんでした）。詳しい相談を希望します。';
           }
         }catch(e){}
       }

@@ -75,12 +75,12 @@
           {
             "@type": "Question",
             "name": "シミュレーション結果は正式な査定額ですか？",
-            "acceptedAnswer": { "@type": "Answer", "text": "いいえ、入力値に基づく簡易試算です。実際の売却額は、契約条件・立地・設備の状態・買い手の需要などを踏まえた個別査定で決まります。無料査定では専門スタッフが実際の成約データをもとに具体的な金額をご提示します。" }
+            "acceptedAnswer": { "@type": "Answer", "text": "いいえ、入力値に基づく簡易試算です。実際の売却額は、契約条件・立地・設備の状態・買い手の需要などを踏まえた個別査定で決まります。無料査定では、契約の条件や設備の状態をうかがい、金額の目安をご提示します。" }
           },
           {
             "@type": "Question",
             "name": "赤字や利益ゼロのスペースでも売れますか？",
-            "acceptedAnswer": { "@type": "Answer", "text": "売れる可能性は十分あります。内装・家具家電などの動産価値、駅近などの立地、承継しやすい契約条件に値段がつくためです。開業して間もない物件や低稼働の物件が成約した事例もあります。" }
+            "acceptedAnswer": { "@type": "Answer", "text": "売れる可能性は十分あります。内装・家具家電などの動産価値、駅近などの立地、承継しやすい契約条件に値段がつくためです。開業して間もない物件や低稼働の物件が成約した事例もあります。詳しくはこちらの記事をご覧ください。" }
           },
           {
             "@type": "Question",
@@ -95,7 +95,7 @@
           {
             "@type": "Question",
             "name": "査定や売却に費用はかかりますか？",
-            "acceptedAnswer": { "@type": "Answer", "text": "査定・登録・掲載はすべて無料です。費用が発生するのは成約したときのみで、成約額の10%（最低10万円）の完全成功報酬制です。売れなければ費用は一切かかりません。" }
+            "acceptedAnswer": { "@type": "Answer", "text": "査定・登録・掲載はすべて無料です。費用が発生するのは成約したときのみで、成約額の10%（最低10万円）の完全成功報酬制。売れなければ費用は一切かかりません。" }
           }
         ]
       }
@@ -166,10 +166,21 @@
     .res-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
     .res-chips span{font-size:10.5px;font-weight:900;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
     .res-chips span.up{color:#8ef0b6}
-    .res-note{font-size:10.5px;line-height:1.8;opacity:.65;margin-top:14px}
+    .res-note{font-size:12px;line-height:1.8;opacity:.85;margin-top:14px}
     .res-cta{display:block;text-align:center;background:#ffd34d;color:var(--deep);font-size:15.5px;font-weight:900;text-decoration:none;border-radius:12px;padding:16px;margin-top:16px;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .15s}
     .res-cta:hover{transform:translateY(-2px)}
     .res-cta small{display:block;font-size:10.5px;font-weight:800;opacity:.75;margin-top:2px}
+    .res-head{font-size:12.5px;font-weight:900;color:#fff;margin-bottom:8px}
+    .res-none{margin:14px 0 4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px 18px}
+    .res-none h3{font-size:16px;font-weight:900;line-height:1.6;color:#ffd34d;margin:0 0 10px}
+    .res-none p,.res-none li,.res-steps li,.res-steps p{font-size:12.5px;font-weight:700;line-height:1.9;margin:0 0 10px}
+    .res-none ol,.res-steps ol{margin:0;padding-left:20px}
+    .res-none li,.res-steps li{margin-bottom:4px}
+    .res-links{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .res-links a,.res-links button{color:#fff;background:none;border:0;padding:4px 0;font-family:inherit;font-size:12.5px;font-weight:900;text-decoration:underline;text-align:left;cursor:pointer}
+    .res-steps{margin-top:16px;border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
+    .res-steps h3{font-size:13px;font-weight:900;color:#9fc0f5;margin:0 0 8px}
+    .res-steps p{margin:10px 0 0;opacity:.85}
     .res-share{display:flex;gap:8px;margin-top:10px}
     .res-share button{flex:1;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-family:inherit;font-size:11.5px;font-weight:900;border-radius:10px;padding:10px;cursor:pointer;transition:background .15s}
     .res-share button:hover{background:rgba(255,255,255,.1)}
@@ -313,7 +324,7 @@
               <div class="fld">
                 <label>家具・家電・設備の想定時価<span class="opt">任意</span></label>
                 <div class="num-in"><input type="number" id="in-asset" min="0" step="1" inputmode="decimal" placeholder="例）60"><span class="unit">万円</span></div>
-                <div class="hint">目安＝購入時の金額の3〜5割（例：200万円かけた内装・設備なら60〜100万円）</div>
+                <div class="hint">目安＝購入時の金額の3〜5割（例：200万円かけた内装・設備なら60〜100万円）<br>利益が少ない場合は、ここを入れると目安を出しやすくなります。</div>
               </div>
             </div>
 
@@ -323,6 +334,7 @@
                 <div class="fld">
                   <label>運営歴</label>
                   <select id="in-years">
+                    <option value="" selected>選択してください（選ばないと低めに計算します）</option>
                     <option value="2">2年以上</option>
                     <option value="1">1〜2年</option>
                     <option value="0">1年未満</option>
@@ -331,6 +343,7 @@
                 <div class="fld">
                   <label>最寄り駅からの距離</label>
                   <select id="in-loc">
+                    <option value="" selected>選択してください（選ばないと低めに計算します）</option>
                     <option value="2">徒歩5分以内</option>
                     <option value="1">徒歩10分以内</option>
                     <option value="0">徒歩10分超・車利用</option>
@@ -341,7 +354,8 @@
                 <div class="fld">
                   <label>物件の契約形態</label>
                   <select id="in-keiyaku">
-                    <option value="1" selected>賃貸・転貸（承継できる見込みあり）</option>
+                    <option value="" selected>選択してください（選ばないと低めに計算します）</option>
+                    <option value="1">賃貸・転貸（承継できる見込みあり）</option>
                     <option value="2">自己所有</option>
                     <option value="0">賃貸・転貸（承継は未確認）</option>
                   </select>
@@ -350,8 +364,9 @@
                 <div class="fld">
                   <label>運営体制</label>
                   <select id="in-ops">
+                    <option value="" selected>選択してください（選ばないと低めに計算します）</option>
                     <option value="2">ほぼ無人化・仕組み化済み</option>
-                    <option value="1" selected>一部は自分で対応</option>
+                    <option value="1">一部は自分で対応</option>
                     <option value="0">常に自分で運営</option>
                   </select>
                 </div>
@@ -371,11 +386,22 @@
                 <p>左のフォームに入力して<br>「査定額を計算する」を押すと、<br>ここに概算レンジが表示されます。</p>
               </div>
               <div class="res-body" id="resBody">
-                <div class="res-range">
+                <div class="res-none" id="resNone" style="display:none">
+                  <h3>この入力だけでは、金額を出せませんでした</h3>
+                  <p>「値段がつかない」という意味ではありません。この計算で見ているのは、利益と設備の時価だけです。場所のよさ、貸主の承諾、予約サイトのレビューなどは入っていません。</p>
+                  <p>実際に売れるか、いくらになるかは、1件ずつ確かめる必要があります。</p>
+                  <p style="margin-bottom:4px"><b>次にできること</b></p>
+                  <ol>
+                    <li>家具・家電・設備の時価を入れて、もう一度計算する（目安は、買ったときの金額の3〜5割）</li>
+                    <li>閉店する場合の費用と比べてみる</li>
+                  </ol>
+                </div>
+                <div class="res-range" id="resRange">
+                  <div class="res-head" id="rangeHead" style="display:none">設備の時価をもとにした目安</div>
                   <div class="amounts"><span id="amtLow">0</span><small>万円</small><span class="tilde">〜</span><span id="amtHigh">0</span><small>万円</small></div>
                   <div class="cap" id="rangeCap">概算売却額レンジ（簡易試算）</div>
                 </div>
-                <div class="res-break">
+                <div class="res-break" id="resBreak">
                   <h3>内訳</h3>
                   <div class="rb-row"><span id="bizLabel">事業価値（営業利益×倍率）</span><b id="bizVal">—</b></div>
                   <div class="rb-row"><span>動産価値（家具・家電・設備）</span><b id="assetVal">—</b></div>
@@ -383,8 +409,21 @@
                   <div class="rb-legend"><span><i style="background:#4d8bf0"></i>事業価値</span><span><i style="background:#ffd34d"></i>動産価値</span></div>
                 </div>
                 <div class="res-chips" id="resChips"></div>
-                <p class="res-note">※ 本結果は入力値に基づく簡易試算であり、実際の売却価格を保証するものではありません。契約条件・設備の状態・買い手の需要により変動します。正式な査定は無料の個別査定をご利用ください。</p>
-                <a class="res-cta" id="resCta" href="/contact?role=sell" target="_blank" rel="noopener">この結果をもとに無料査定を依頼する ›<small>結果はフォームに自動で引き継がれます／完全成功報酬・売れるまで0円</small></a>
+                <p class="res-note" id="resNote"></p>
+                <a class="res-cta" id="resCta" href="/contact?role=sell" target="_blank" rel="noopener"><span id="ctaLabel">この結果のまま、無料で相談する ›</span><small id="ctaSub">業態・年間売上・概算の結果は、フォームに自動で入ります／完全成功報酬・売れるまで0円</small></a>
+                <div class="res-links" id="resLinks" style="display:none">
+                  <button type="button" id="toAsset">設備の時価を入力する</button>
+                  <a href="/rental-space-closing-cost">閉店費用の内訳を見る</a>
+                </div>
+                <div class="res-steps">
+                  <h3>相談すると、どうなる？</h3>
+                  <ol>
+                    <li>送信すると、確認メールが届きます</li>
+                    <li>30分の無料オンライン面談で、いまの状況をうかがいます</li>
+                    <li>簡易査定をして、進め方をご提案します</li>
+                  </ol>
+                  <p>まだ売ると決めていなくても大丈夫です。面談だけで終えていただいてもかまいません。</p>
+                </div>
                 <div class="res-share">
                   <button type="button" id="copyBtn">🔗 結果URLをコピー</button>
                   <button type="button" id="shareBtn">📤 共有する</button>
@@ -442,7 +481,7 @@
       <div class="container">
         <div class="sec-head"><h2>よくある質問</h2></div>
         <div class="faq-list">
-          <details class="faq-item"><summary class="faq-q">シミュレーション結果は正式な査定額ですか？</summary><div class="faq-a">いいえ、入力値に基づく簡易試算です。実際の売却額は、契約条件・立地・設備の状態・買い手の需要などを踏まえた個別査定で決まります。無料査定では実際の成約データをもとに具体的な金額をご提示します。</div></details>
+          <details class="faq-item"><summary class="faq-q">シミュレーション結果は正式な査定額ですか？</summary><div class="faq-a">いいえ、入力値に基づく簡易試算です。実際の売却額は、契約条件・立地・設備の状態・買い手の需要などを踏まえた個別査定で決まります。無料査定では、契約の条件や設備の状態をうかがい、金額の目安をご提示します。</div></details>
           <details class="faq-item"><summary class="faq-q">赤字や利益ゼロのスペースでも売れますか？</summary><div class="faq-a">売れる可能性は十分あります。内装・家具家電などの動産価値、駅近などの立地、承継しやすい契約条件に値段がつくためです。開業して間もない物件や低稼働の物件が成約した事例もあります。詳しくは<a href="/column-detail-09" style="color:var(--blue);font-weight:900">こちらの記事</a>をご覧ください。</div></details>
           <details class="faq-item"><summary class="faq-q">入力した数字はどこかに送信・保存されますか？</summary><div class="faq-a">売上や家賃などの金額は、お使いのブラウザの中だけで計算し、アクセス解析には送りません。ページの改善のため、業態と、利益が出ているかどうかだけを、名前と結びつかない形で記録しています。「相談する」を押すと、業態・年間売上・概算の結果が相談フォームに引き継がれます。氏名やメールアドレスの入力は不要です。</div></details>
           <details class="faq-item"><summary class="faq-q">動産（家具・家電・設備）の時価はどう見積もればいいですか？</summary><div class="faq-a">購入時の金額の3〜5割が目安です。例えば内装・家具家電に200万円かけた場合、60〜100万円程度で入力してください。状態が良いもの、需要の高い設備（撮影機材・音響など）はより高く評価されることがあります。</div></details>
@@ -454,9 +493,9 @@
     <!-- 最終CTA -->
     <section class="sim-final">
       <div class="container">
-        <h2>「思ったより高いかも」と思ったら、<br>無料査定で本当の金額を。</h2>
-        <p>シミュレーションはあくまで概算です。実際の成約データを持つ専門スタッフが、<br>あなたのスペースの「本当に売れる金額」を無料で査定します。</p>
-        <a href="/contact?role=sell" target="_blank" rel="noopener" data-cta="sim-final">無料査定を依頼する（1分で完了）›</a>
+        <h2>目安が出たら、次は条件を<br>一緒に確かめませんか。</h2>
+        <p>シミュレーションは概算です。スペースを自社で運営し、買う側と売る側の両方を経験した運営者が、<br>契約の条件や設備の状態をうかがって、無料で査定します。</p>
+        <a href="/contact?role=sell" target="_blank" rel="noopener" data-cta="sim-final">無料で相談する（入力は2〜3分）›</a>
       </div>
     </section>
   </main>
@@ -507,11 +546,11 @@
         return isNaN(v) || v < 0 ? 0 : v;
       }
 
-      // 倍率の加点要素（EBITDA 2.0〜3.0倍にクランプ）
+      // 倍率の加点要素（EBITDA 2.0〜3.0倍にクランプ）。選んでいない条件は加点0で、結果の札にも出さない
       function buildFactors(sales, rent){
         var f = [];
         var y = $('in-years').value;
-        f.push(y==='2' ? {label:'運営歴2年以上', add:0.30} : y==='1' ? {label:'運営歴1〜2年', add:0.15} : {label:'運営歴1年未満', add:0});
+        if(y!=='') f.push(y==='2' ? {label:'運営歴2年以上', add:0.30} : y==='1' ? {label:'運営歴1〜2年', add:0.15} : {label:'運営歴1年未満', add:0});
         if(sales > 0){
           var ratio = rent / sales;
           if(ratio <= 0.3) f.push({label:'家賃比率 '+Math.round(ratio*100)+'%（健全）', add:0.25});
@@ -519,11 +558,11 @@
           else f.push({label:'家賃比率 '+Math.round(ratio*100)+'%（高め）', add:0});
         }
         var l = $('in-loc').value;
-        f.push(l==='2' ? {label:'駅徒歩5分以内', add:0.20} : l==='1' ? {label:'駅徒歩10分以内', add:0.10} : {label:'駅徒歩10分超', add:0});
+        if(l!=='') f.push(l==='2' ? {label:'駅徒歩5分以内', add:0.20} : l==='1' ? {label:'駅徒歩10分以内', add:0.10} : {label:'駅徒歩10分超', add:0});
         var k = $('in-keiyaku').value;
-        f.push(k==='2' ? {label:'自己所有物件', add:0.25} : k==='1' ? {label:'契約承継の見込みあり', add:0.15} : {label:'契約承継は未確認', add:0});
+        if(k!=='') f.push(k==='2' ? {label:'自己所有物件', add:0.25} : k==='1' ? {label:'契約承継の見込みあり', add:0.15} : {label:'契約承継は未確認', add:0});
         var o = $('in-ops').value;
-        f.push(o==='2' ? {label:'無人化・仕組み化済み', add:0.20} : o==='1' ? {label:'一部無人運営', add:0.10} : {label:'常時自己運営', add:0});
+        if(o!=='') f.push(o==='2' ? {label:'無人化・仕組み化済み', add:0.20} : o==='1' ? {label:'一部無人運営', add:0.10} : {label:'常時自己運営', add:0});
         return f;
       }
 
@@ -545,8 +584,8 @@
       function calc(scrollToResult){
         var sales = num('in-sales'), rent = num('in-rent'), cost = num('in-cost'), asset = num('in-asset');
         var err = $('simErr');
-        // 売上未入力はエラー（家賃は0許容だが未入力チェックのため値そのものを見る）
-        if($('in-sales').value === ''){ err.style.display='block'; return; }
+        // 売上・家賃が空欄ならエラー（家賃は0を入れれば計算する）
+        if($('in-sales').value === '' || $('in-rent').value === ''){ err.style.display='block'; return; }
         err.style.display='none';
 
         var monthly = sales - rent - cost;          // 月間営業利益
@@ -572,6 +611,17 @@
         // 表示
         $('resEmpty').style.display = 'none';
         $('resBody').style.display = 'block';
+        // 利益が出ておらず設備の時価もない → 金額は出さず、次にできることを案内する
+        var noAmount = !profitable && Math.round(asset) < 1;
+        var show = function(id, on){ $(id).style.display = on ? '' : 'none'; };
+        show('resNone', noAmount); show('resLinks', noAmount);
+        show('resRange', !noAmount); show('resBreak', !noAmount); show('resChips', !noAmount); show('resNote', !noAmount);
+        show('rangeHead', !noAmount && !profitable); show('rangeCap', profitable);
+        $('resNote').textContent = profitable
+          ? 'この金額は、入力した数字だけで計算した目安です。実際の金額は、契約の条件、設備の状態、買いたい人がいるかどうかで変わります。'
+          : 'いまの入力では利益が出ていないため、設備の時価だけで計算しました。場所や契約の条件は入っていません。詳しくは個別の査定で確かめます。';
+        $('ctaLabel').textContent = noAmount ? 'この内容のまま、無料で相談する ›' : 'この結果のまま、無料で相談する ›';
+        $('ctaSub').textContent = (noAmount ? '業態・年間売上は、フォームに自動で入ります' : '業態・年間売上・概算の結果は、フォームに自動で入ります') + '／完全成功報酬・売れるまで0円';
         countUp($('amtLow'), low);
         countUp($('amtHigh'), high);
 
@@ -580,7 +630,6 @@
           $('bizLabel').textContent = '事業価値（年間営業利益 ' + fmt(ebitda) + '万円 × 倍率）';
           $('bizVal').textContent = fmt(bizLow) + '〜' + fmt(bizHigh) + '万円';
         } else {
-          $('rangeCap').textContent = '概算売却額レンジ（動産価値ベース）';
           $('bizLabel').textContent = '事業価値（現状の利益では算入なし）';
           $('bizVal').textContent = '個別査定で評価';
         }
@@ -612,10 +661,9 @@
         var params = new URLSearchParams({
           role: 'sell', sim: '1',
           biz: biz,
-          rev: String(Math.round(sales * 12)),
-          low: String(Math.round(low)),
-          high: String(Math.round(high))
+          rev: String(Math.round(sales * 12))
         });
+        if(!noAmount){ params.set('low', String(Math.round(low))); params.set('high', String(Math.round(high))); }
         $('resCta').href = '/contact?' + params.toString();
 
         // 共有用URL（入力値をクエリに保存 → URLだけで再現可能）。アドレス欄には入れない（GA4 に数字を送らないため）
@@ -634,6 +682,10 @@
       }
 
       $('calcBtn').addEventListener('click', function(){ calc(true); });
+      $('toAsset').addEventListener('click', function(){
+        $('in-asset').scrollIntoView({behavior:'smooth', block:'center'});
+        $('in-asset').focus({preventScroll:true});
+      });
 
       // ── URLからの復元（共有リンクで開いたとき）──
       (function restore(){

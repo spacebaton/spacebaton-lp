@@ -272,13 +272,15 @@
         btn.disabled=true;btn.textContent='送信中…';
         var data=new URLSearchParams(new FormData(form));
         data.append('_elapsed',String(Date.now()-loadTime));
-        fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:data}).then(function(){
+        // 受信側（GAS）の返事を読み、受け付けられていないとき（ignored・error・Google のエラー画面）は失敗として扱う（/contact と同じ）
+        fetch(ENDPOINT,{method:'POST',body:data}).then(function(res){ return res.text(); }).then(function(r){
+          r=r.trim(); if(!r||r==='ignored'||r==='error'||r.charAt(0)==='<') throw new Error('not accepted');
           try{ if(window.gtag){ gtag('event','download_checklist'); } }catch(e2){}
           form.style.display='none';
           document.getElementById('ckOk').style.display='block';
         }).catch(function(){
           btn.disabled=false;btn.textContent='無料でPDFを受け取る';
-          err.textContent='送信に失敗しました。時間をおいて再度お試しください。';err.style.display='block';
+          err.textContent='送信できませんでした。通信の状態を確かめて、もう一度押してください。入力した内容は残っています。';err.style.display='block';
         });
       });
     })();

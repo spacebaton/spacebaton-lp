@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <!-- 金額などの数字を URL から外してから計測タグを読む（GA4 に送らないため）。値はページ内の処理にだけ渡す -->
+  <script>
+    (function(){
+      window.__sbQuery = location.search;
+      try{
+        var p = new URLSearchParams(location.search), hit = false;
+        ["s","r","c","a","y","l","k","o","b"].forEach(function(k){ if(p.has(k)){ p.delete(k); hit = true; } });
+        if(hit){ var q = p.toString(); history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); }
+      }catch(e){}
+    })();
+  </script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YS3E6THB9X"></script>
   <script>
@@ -74,7 +85,7 @@
           {
             "@type": "Question",
             "name": "入力した数字はどこかに送信・保存されますか？",
-            "acceptedAnswer": { "@type": "Answer", "text": "いいえ。計算はすべてお使いのブラウザ内で完結し、入力内容がサーバーに送信・保存されることはありません。氏名やメールアドレスの登録も不要です。" }
+            "acceptedAnswer": { "@type": "Answer", "text": "売上や家賃などの金額は、お使いのブラウザの中だけで計算し、アクセス解析には送りません。ページの改善のため、業態と、利益が出ているかどうかだけを、名前と結びつかない形で記録しています。「相談する」を押すと、業態・年間売上・概算の結果が相談フォームに引き継がれます。氏名やメールアドレスの入力は不要です。" }
           },
           {
             "@type": "Question",
@@ -247,7 +258,7 @@
         <div class="sim-badges">
           <span>✓ 完全無料</span>
           <span>✓ 登録・個人情報 不要</span>
-          <span>✓ 入力はブラウザ内で完結（送信されません）</span>
+          <span>✓ 名前・メールの入力なしで使えます</span>
         </div>
       </div>
     </section>
@@ -433,7 +444,7 @@
         <div class="faq-list">
           <details class="faq-item"><summary class="faq-q">シミュレーション結果は正式な査定額ですか？</summary><div class="faq-a">いいえ、入力値に基づく簡易試算です。実際の売却額は、契約条件・立地・設備の状態・買い手の需要などを踏まえた個別査定で決まります。無料査定では実際の成約データをもとに具体的な金額をご提示します。</div></details>
           <details class="faq-item"><summary class="faq-q">赤字や利益ゼロのスペースでも売れますか？</summary><div class="faq-a">売れる可能性は十分あります。内装・家具家電などの動産価値、駅近などの立地、承継しやすい契約条件に値段がつくためです。開業して間もない物件や低稼働の物件が成約した事例もあります。詳しくは<a href="/column-detail-09" style="color:var(--blue);font-weight:900">こちらの記事</a>をご覧ください。</div></details>
-          <details class="faq-item"><summary class="faq-q">入力した数字はどこかに送信・保存されますか？</summary><div class="faq-a">いいえ。計算はすべてお使いのブラウザ内で完結し、入力内容がサーバーに送信・保存されることはありません。氏名やメールアドレスの登録も不要です。安心してお試しください。</div></details>
+          <details class="faq-item"><summary class="faq-q">入力した数字はどこかに送信・保存されますか？</summary><div class="faq-a">売上や家賃などの金額は、お使いのブラウザの中だけで計算し、アクセス解析には送りません。ページの改善のため、業態と、利益が出ているかどうかだけを、名前と結びつかない形で記録しています。「相談する」を押すと、業態・年間売上・概算の結果が相談フォームに引き継がれます。氏名やメールアドレスの入力は不要です。</div></details>
           <details class="faq-item"><summary class="faq-q">動産（家具・家電・設備）の時価はどう見積もればいいですか？</summary><div class="faq-a">購入時の金額の3〜5割が目安です。例えば内装・家具家電に200万円かけた場合、60〜100万円程度で入力してください。状態が良いもの、需要の高い設備（撮影機材・音響など）はより高く評価されることがあります。</div></details>
           <details class="faq-item"><summary class="faq-q">査定や売却に費用はかかりますか？</summary><div class="faq-a">査定・登録・掲載はすべて無料です。費用が発生するのは成約したときのみで、成約額の10%（最低10万円）の完全成功報酬制。売れなければ費用は一切かかりません。</div></details>
         </div>
@@ -488,6 +499,7 @@
     // ── 査定シミュレーター ──
     (function(){
       var $ = function(id){ return document.getElementById(id); };
+      var shareUrl = location.origin + location.pathname; // 「結果URLをコピー」「共有する」で使う
 
       // 数値取得（空欄は0）
       function num(id){
@@ -606,14 +618,14 @@
         });
         $('resCta').href = '/contact?' + params.toString();
 
-        // 共有用URL（入力値をクエリに保存 → URLだけで再現可能）
+        // 共有用URL（入力値をクエリに保存 → URLだけで再現可能）。アドレス欄には入れない（GA4 に数字を送らないため）
         var share = new URLSearchParams({
           b: biz, s: String(sales), r: String(rent), c: String(cost), a: String(asset),
           y: $('in-years').value, l: $('in-loc').value, k: $('in-keiyaku').value, o: $('in-ops').value
         });
-        try{ history.replaceState(null, '', location.pathname + '?' + share.toString() + '#sim'); }catch(e){}
+        shareUrl = location.origin + location.pathname + '?' + share.toString() + '#sim';
 
-        // GA4イベント（金額など数値のみ・個人情報なし）
+        // GA4イベント（業態と、利益が出ているかだけ。金額は送らない）
         try{ if(window.gtag) gtag('event', 'simulate_valuation', { sim_biz: biz, sim_profitable: profitable ? 'yes' : 'no' }); }catch(e){}
 
         if(scrollToResult && window.matchMedia('(max-width: 920px)').matches){
@@ -625,7 +637,7 @@
 
       // ── URLからの復元（共有リンクで開いたとき）──
       (function restore(){
-        var p = new URLSearchParams(location.search);
+        var p = new URLSearchParams(window.__sbQuery || '');
         if(!p.has('s')) return;
         var map = { s:'in-sales', r:'in-rent', c:'in-cost', a:'in-asset', y:'in-years', l:'in-loc', k:'in-keiyaku', o:'in-ops', b:'in-biz' };
         Object.keys(map).forEach(function(key){
@@ -640,16 +652,16 @@
         var btn = this;
         function ok(){ btn.textContent = '✓ コピーしました'; setTimeout(function(){ btn.textContent = '🔗 結果URLをコピー'; }, 1800); }
         if(navigator.clipboard && navigator.clipboard.writeText){
-          navigator.clipboard.writeText(location.href).then(ok);
+          navigator.clipboard.writeText(shareUrl).then(ok);
         } else {
-          var ta = document.createElement('textarea'); ta.value = location.href; document.body.appendChild(ta); ta.select();
+          var ta = document.createElement('textarea'); ta.value = shareUrl; document.body.appendChild(ta); ta.select();
           try{ document.execCommand('copy'); ok(); }catch(e){}
           document.body.removeChild(ta);
         }
       });
       $('shareBtn').addEventListener('click', function(){
         if(navigator.share){
-          navigator.share({ title: 'スペース売却査定シミュレーター｜SpaceBaton', url: location.href }).catch(function(){});
+          navigator.share({ title: 'スペース売却査定シミュレーター｜SpaceBaton', url: shareUrl }).catch(function(){});
         } else {
           $('copyBtn').click();
         }

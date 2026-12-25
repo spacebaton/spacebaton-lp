@@ -19,6 +19,17 @@
     return '';
   }
 
+  // シミュレーターの金額などをリンク先から外す（GA4 に送らない）
+  function cleanHref(href) {
+    var i = href.indexOf('?');
+    if (i < 0) return href;
+    var hash = href.indexOf('#', i);
+    var q = new URLSearchParams(href.slice(i + 1, hash < 0 ? undefined : hash));
+    ['sim', 'biz', 'rev', 'low', 'high'].forEach(function (k) { q.delete(k); });
+    var s = q.toString();
+    return href.slice(0, i) + (s ? '?' + s : '') + (hash < 0 ? '' : href.slice(hash));
+  }
+
   // ボタン・リンクのクリック
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('a,button') : null;
@@ -30,7 +41,7 @@
     send('cta_click', {
       cta_type: kind || 'other',
       cta_id: cta || '(none)',
-      link_url: href.slice(0, 200),
+      link_url: cleanHref(href).slice(0, 200),
       page_path: location.pathname
     });
   }, true);

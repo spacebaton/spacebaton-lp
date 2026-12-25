@@ -280,7 +280,7 @@
           document.getElementById('ckOk').style.display='block';
         }).catch(function(){
           btn.disabled=false;btn.textContent='無料でPDFを受け取る';
-          err.textContent='送信できませんでした。通信の状態を確かめて、もう一度押してください。入力した内容は残っています。';err.style.display='block';
+          err.textContent='送信に失敗しました。時間をおいて再度お試しください。';err.style.display='block';
         });
       });
     })();

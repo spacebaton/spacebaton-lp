@@ -126,8 +126,8 @@
     .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
     .fld{margin-bottom:14px}
     .fld label{display:block;font-size:13px;font-weight:900;color:var(--text);margin-bottom:6px}
-    .fld label .opt{font-size:10.5px;font-weight:800;color:#fff;background:#9aa7bd;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:1px}
-    .fld label .must{font-size:10.5px;font-weight:800;color:#fff;background:#e0542e;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:1px}
+    .fld label .opt{font-size:10.5px;font-weight:800;color:#fff;background:#5f6d86;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:1px}
+    .fld label .must{font-size:10.5px;font-weight:800;color:#fff;background:#bf3f1c;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:1px}
     .fld .hint{font-size:11px;color:var(--muted);font-weight:700;margin-top:5px;line-height:1.6}
     .num-in{position:relative}
     .num-in input{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:10px;padding:12px 52px 12px 14px;font-size:16px;font-weight:900;color:var(--text);font-family:inherit;transition:border-color .15s;-moz-appearance:textfield}
@@ -286,7 +286,7 @@
             <div class="sim-sec">
               <h3>■ 基本情報</h3>
               <div class="fld">
-                <label>業態<span class="must">必須</span></label>
+                <label for="in-biz">業態<span class="must">必須</span></label>
                 <select id="in-biz">
                   <option value="レンタルスペース">レンタルスペース（パーティー・多目的）</option>
                   <option value="民泊・簡易宿所">民泊・簡易宿所</option>
@@ -302,18 +302,18 @@
               <h3>■ 毎月の数字（万円）</h3>
               <div class="f2">
                 <div class="fld">
-                  <label>月間売上<span class="must">必須</span></label>
+                  <label for="in-sales">月間売上<span class="must">必須</span></label>
                   <div class="num-in"><input type="number" id="in-sales" min="0" step="0.5" inputmode="decimal" placeholder="例）25"><span class="unit">万円/月</span></div>
                   <div class="hint">予約サイト手数料を差し引いた入金ベースでOK</div>
                 </div>
                 <div class="fld">
-                  <label>月額家賃<span class="must">必須</span></label>
+                  <label for="in-rent">月額家賃<span class="must">必須</span></label>
                   <div class="num-in"><input type="number" id="in-rent" min="0" step="0.5" inputmode="decimal" placeholder="例）8"><span class="unit">万円/月</span></div>
                   <div class="hint">共益費込み。所有物件なら0でOK</div>
                 </div>
               </div>
               <div class="fld">
-                <label>家賃以外の月間経費<span class="opt">任意</span></label>
+                <label for="in-cost">家賃以外の月間経費<span class="opt">任意</span></label>
                 <div class="num-in"><input type="number" id="in-cost" min="0" step="0.5" inputmode="decimal" placeholder="例）3"><span class="unit">万円/月</span></div>
                 <div class="hint">光熱費・通信費・清掃・消耗品など。不明なら空欄でOK</div>
               </div>
@@ -322,7 +322,7 @@
             <div class="sim-sec">
               <h3>■ 譲渡する動産</h3>
               <div class="fld">
-                <label>家具・家電・設備の想定時価<span class="opt">任意</span></label>
+                <label for="in-asset">家具・家電・設備の想定時価<span class="opt">任意</span></label>
                 <div class="num-in"><input type="number" id="in-asset" min="0" step="1" inputmode="decimal" placeholder="例）60"><span class="unit">万円</span></div>
                 <div class="hint">目安＝購入時の金額の3〜5割（例：200万円かけた内装・設備なら60〜100万円）<br>利益が少ない場合は、ここを入れると目安を出しやすくなります。</div>
               </div>
@@ -332,7 +332,7 @@
               <h3>■ 評価が変わる条件</h3>
               <div class="f2">
                 <div class="fld">
-                  <label>運営歴</label>
+                  <label for="in-years">運営歴</label>
                   <select id="in-years">
                     <option value="" selected>選択してください（選ばないと低めに計算します）</option>
                     <option value="2">2年以上</option>
@@ -341,7 +341,7 @@
                   </select>
                 </div>
                 <div class="fld">
-                  <label>最寄り駅からの距離</label>
+                  <label for="in-loc">最寄り駅からの距離</label>
                   <select id="in-loc">
                     <option value="" selected>選択してください（選ばないと低めに計算します）</option>
                     <option value="2">徒歩5分以内</option>
@@ -352,7 +352,7 @@
               </div>
               <div class="f2">
                 <div class="fld">
-                  <label>物件の契約形態</label>
+                  <label for="in-keiyaku">物件の契約形態</label>
                   <select id="in-keiyaku">
                     <option value="" selected>選択してください（選ばないと低めに計算します）</option>
                     <option value="1">賃貸・転貸（承継できる見込みあり）</option>
@@ -362,7 +362,7 @@
                   <div class="hint">未確認でもOK。承継交渉は私たちがサポートします</div>
                 </div>
                 <div class="fld">
-                  <label>運営体制</label>
+                  <label for="in-ops">運営体制</label>
                   <select id="in-ops">
                     <option value="" selected>選択してください（選ばないと低めに計算します）</option>
                     <option value="2">ほぼ無人化・仕組み化済み</option>

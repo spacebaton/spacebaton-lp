@@ -232,23 +232,23 @@
             <fieldset id="section-sell" disabled>
               <p class="sec-note">スペースの譲渡をご検討の方へ。分かる範囲でご記入ください（詳しい数字は面談でお伺いします）。</p>
               <div class="field-2">
-                <div class="field"><label>お名前<span class="req">必須</span></label><input type="text" name="お名前" required></div>
-                <div class="field"><label>メールアドレス<span class="req">必須</span></label><input type="email" name="メール" required></div>
+                <div class="field"><label for="f-1">お名前<span class="req">必須</span></label><input id="f-1" type="text" name="お名前" required></div>
+                <div class="field"><label for="f-2">メールアドレス<span class="req">必須</span></label><input id="f-2" type="email" name="メール" required></div>
               </div>
               <div class="field-2">
-                <div class="field"><label>電話番号（任意）</label><input type="tel" name="電話"></div>
-                <div class="field"><label>業態<span class="req">必須</span></label><select name="業態" required><option value="">選択してください</option><option>レンタルスペース</option><option>民泊・簡易宿所</option><option>貸し会議室</option><option>レンタルスタジオ</option><option>自習室</option><option>レンタルサロン</option><option>その他</option></select></div>
+                <div class="field"><label for="f-3">電話番号（任意）</label><input id="f-3" type="tel" name="電話"></div>
+                <div class="field"><label for="f-4">業態<span class="req">必須</span></label><select id="f-4" name="業態" required><option value="">選択してください</option><option>レンタルスペース</option><option>民泊・簡易宿所</option><option>貸し会議室</option><option>レンタルスタジオ</option><option>自習室</option><option>レンタルサロン</option><option>その他</option></select></div>
               </div>
               <div class="field-2">
-                <div class="field"><label>エリア<span class="req">必須</span></label><select name="エリア" required><option value="">選択してください</option><option>東海</option><option>関東</option><option>関西</option><option>その他</option></select></div>
-                <div class="field"><label>所在地（市区まで・任意）</label><input type="text" name="所在地" placeholder="例）愛知県名古屋市西区"></div>
+                <div class="field"><label for="f-5">エリア<span class="req">必須</span></label><select id="f-5" name="エリア" required><option value="">選択してください</option><option>東海</option><option>関東</option><option>関西</option><option>その他</option></select></div>
+                <div class="field"><label for="f-6">所在地（市区まで・任意）</label><input id="f-6" type="text" name="所在地" placeholder="例）愛知県名古屋市西区"></div>
               </div>
               <div class="field-2">
-                <div class="field"><label>年間売上（万円・任意）</label><input type="text" name="年間売上"><div class="hint">予約サイト手数料控除後でOK</div></div>
-                <div class="field"><label>譲渡希望価格（万円・任意）</label><input type="text" name="譲渡希望価格" placeholder="応相談でもOK"></div>
+                <div class="field"><label for="f-7">年間売上（万円・任意）</label><input id="f-7" type="text" name="年間売上"><div class="hint">予約サイト手数料控除後でOK</div></div>
+                <div class="field"><label for="f-8">譲渡希望価格（万円・任意）</label><input id="f-8" type="text" name="譲渡希望価格" placeholder="応相談でもOK"></div>
               </div>
-              <div class="field"><label>ご状況・ひとこと（任意）</label><textarea name="ご状況・ひとこと" placeholder="売りたい理由、運営状況など、書ける範囲でOK"></textarea></div>
-              <div class="field"><label>SpaceBatonを知ったきっかけ<span class="req">必須</span></label><select name="きっかけ" required><option value="">選択してください</option><option>Google・Yahoo!などの検索</option><option>ChatGPTなどのAIに相談</option><option>note</option><option>X（旧Twitter）</option><option>YouTube</option><option>TikTok</option><option>知人・取引先の紹介</option><option>その他</option><option>覚えていない</option></select></div>
+              <div class="field"><label for="f-9">ご状況・ひとこと（任意）</label><textarea id="f-9" name="ご状況・ひとこと" placeholder="売りたい理由、運営状況など、書ける範囲でOK"></textarea></div>
+              <div class="field"><label for="f-10">SpaceBatonを知ったきっかけ<span class="req">必須</span></label><select id="f-10" name="きっかけ" required><option value="">選択してください</option><option>Google・Yahoo!などの検索</option><option>ChatGPTなどのAIに相談</option><option>note</option><option>X（旧Twitter）</option><option>YouTube</option><option>TikTok</option><option>知人・取引先の紹介</option><option>その他</option><option>覚えていない</option></select></div>
               <label class="agree"><input type="checkbox" name="同意" value="同意" required><span><a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します<span class="req">必須</span></span></label>
             </fieldset>
 
@@ -256,23 +256,23 @@
             <fieldset id="section-buy" disabled>
               <p class="sec-note">スペースの取得をご検討の方へ。ご希望に合う案件（非公開含む）をご紹介します。</p>
               <div class="field-2">
-                <div class="field"><label>お名前<span class="req">必須</span></label><input type="text" name="お名前" required></div>
-                <div class="field"><label>メールアドレス<span class="req">必須</span></label><input type="email" name="メール" required></div>
+                <div class="field"><label for="f-11">お名前<span class="req">必須</span></label><input id="f-11" type="text" name="お名前" required></div>
+                <div class="field"><label for="f-12">メールアドレス<span class="req">必須</span></label><input id="f-12" type="email" name="メール" required></div>
               </div>
               <div class="field-2">
-                <div class="field"><label>電話番号（任意）</label><input type="tel" name="電話"></div>
-                <div class="field"><label>希望業態<span class="req">必須</span></label><select name="希望業態" required><option value="">選択してください</option><option>レンタルスペース</option><option>民泊・簡易宿所</option><option>貸し会議室</option><option>レンタルスタジオ</option><option>自習室</option><option>レンタルサロン</option><option>こだわらない</option></select></div>
+                <div class="field"><label for="f-13">電話番号（任意）</label><input id="f-13" type="tel" name="電話"></div>
+                <div class="field"><label for="f-14">希望業態<span class="req">必須</span></label><select id="f-14" name="希望業態" required><option value="">選択してください</option><option>レンタルスペース</option><option>民泊・簡易宿所</option><option>貸し会議室</option><option>レンタルスタジオ</option><option>自習室</option><option>レンタルサロン</option><option>こだわらない</option></select></div>
               </div>
               <div class="field-2">
-                <div class="field"><label>希望エリア<span class="req">必須</span></label><select name="希望エリア" required><option value="">選択してください</option><option>東海</option><option>関東</option><option>関西</option><option>その他</option><option>こだわらない</option></select></div>
-                <div class="field"><label>取得予算（任意）</label><select name="予算"><option value="">選択してください</option><option>〜100万円</option><option>100〜300万円</option><option>300〜500万円</option><option>500万円以上</option><option>相談したい</option></select></div>
+                <div class="field"><label for="f-15">希望エリア<span class="req">必須</span></label><select id="f-15" name="希望エリア" required><option value="">選択してください</option><option>東海</option><option>関東</option><option>関西</option><option>その他</option><option>こだわらない</option></select></div>
+                <div class="field"><label for="f-16">取得予算（任意）</label><select id="f-16" name="予算"><option value="">選択してください</option><option>〜100万円</option><option>100〜300万円</option><option>300〜500万円</option><option>500万円以上</option><option>相談したい</option></select></div>
               </div>
               <div class="field-2">
-                <div class="field"><label>資金の目処（任意）</label><select name="資金"><option value="">選択してください</option><option>自己資金あり</option><option>融資を検討</option><option>これから検討</option></select></div>
-                <div class="field"><label>気になる案件番号（任意）</label><input type="text" name="案件番号" id="listingField" placeholder="例）SB-2026-004"></div>
+                <div class="field"><label for="f-17">資金の目処（任意）</label><select id="f-17" name="資金"><option value="">選択してください</option><option>自己資金あり</option><option>融資を検討</option><option>これから検討</option></select></div>
+                <div class="field"><label for="listingField">気になる案件番号（任意）</label><input type="text" name="案件番号" id="listingField" placeholder="例）SB-2026-004"></div>
               </div>
-              <div class="field"><label>ご要望・ひとこと（任意）</label><textarea name="ご要望・ひとこと" placeholder="ご予算感、運営経験、開業希望時期など、あれば"></textarea></div>
-              <div class="field"><label>SpaceBatonを知ったきっかけ<span class="req">必須</span></label><select name="きっかけ" required><option value="">選択してください</option><option>Google・Yahoo!などの検索</option><option>ChatGPTなどのAIに相談</option><option>note</option><option>X（旧Twitter）</option><option>YouTube</option><option>TikTok</option><option>知人・取引先の紹介</option><option>その他</option><option>覚えていない</option></select></div>
+              <div class="field"><label for="f-19">ご要望・ひとこと（任意）</label><textarea id="f-19" name="ご要望・ひとこと" placeholder="ご予算感、運営経験、開業希望時期など、あれば"></textarea></div>
+              <div class="field"><label for="f-20">SpaceBatonを知ったきっかけ<span class="req">必須</span></label><select id="f-20" name="きっかけ" required><option value="">選択してください</option><option>Google・Yahoo!などの検索</option><option>ChatGPTなどのAIに相談</option><option>note</option><option>X（旧Twitter）</option><option>YouTube</option><option>TikTok</option><option>知人・取引先の紹介</option><option>その他</option><option>覚えていない</option></select></div>
               <label class="agree"><input type="checkbox" name="同意" value="同意" required><span><a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します<span class="req">必須</span></span></label>
             </fieldset>
 
@@ -280,12 +280,12 @@
             <fieldset id="section-other" disabled>
               <p class="sec-note">どちらか迷う方・まずは話を聞きたい方はこちら。</p>
               <div class="field-2">
-                <div class="field"><label>お名前<span class="req">必須</span></label><input type="text" name="お名前" required></div>
-                <div class="field"><label>メールアドレス<span class="req">必須</span></label><input type="email" name="メール" required></div>
+                <div class="field"><label for="f-21">お名前<span class="req">必須</span></label><input id="f-21" type="text" name="お名前" required></div>
+                <div class="field"><label for="f-22">メールアドレス<span class="req">必須</span></label><input id="f-22" type="email" name="メール" required></div>
               </div>
-              <div class="field"><label>電話番号</label><input type="tel" name="電話"></div>
-              <div class="field"><label>ご相談内容<span class="req">必須</span></label><textarea name="ご相談内容" required placeholder="気になることを何でもどうぞ"></textarea></div>
-              <div class="field"><label>SpaceBatonを知ったきっかけ<span class="req">必須</span></label><select name="きっかけ" required><option value="">選択してください</option><option>Google・Yahoo!などの検索</option><option>ChatGPTなどのAIに相談</option><option>note</option><option>X（旧Twitter）</option><option>YouTube</option><option>TikTok</option><option>知人・取引先の紹介</option><option>その他</option><option>覚えていない</option></select></div>
+              <div class="field"><label for="f-23">電話番号</label><input id="f-23" type="tel" name="電話"></div>
+              <div class="field"><label for="f-24">ご相談内容<span class="req">必須</span></label><textarea id="f-24" name="ご相談内容" required placeholder="気になることを何でもどうぞ"></textarea></div>
+              <div class="field"><label for="f-25">SpaceBatonを知ったきっかけ<span class="req">必須</span></label><select id="f-25" name="きっかけ" required><option value="">選択してください</option><option>Google・Yahoo!などの検索</option><option>ChatGPTなどのAIに相談</option><option>note</option><option>X（旧Twitter）</option><option>YouTube</option><option>TikTok</option><option>知人・取引先の紹介</option><option>その他</option><option>覚えていない</option></select></div>
               <label class="agree"><input type="checkbox" name="同意" value="同意" required><span><a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します<span class="req">必須</span></span></label>
             </fieldset>
 

@@ -56,7 +56,7 @@
     .fld{margin-bottom:14px}
     .fld label{display:block;font-size:12.5px;font-weight:900;margin-bottom:6px}
     .fld label .req{color:#d63a2e;font-size:10.5px;margin-left:6px}
-    .fld label .opt{color:#fff;background:#9aa7bd;font-size:10px;font-weight:800;border-radius:5px;padding:1px 6px;margin-left:6px}
+    .fld label .opt{color:#fff;background:#5f6d86;font-size:10px;font-weight:800;border-radius:5px;padding:1px 6px;margin-left:6px}
     .fld input{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:10px;padding:13px 14px;font-size:15px;font-weight:700;font-family:inherit;color:var(--text)}
     .fld input:focus{outline:none;border-color:var(--blue)}
     .agree{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;font-weight:700;color:#33415b;line-height:1.7;margin-bottom:14px}
@@ -157,11 +157,11 @@
               <div class="hp"><label>このフィールドは入力しないでください<input type="text" name="_hp" tabindex="-1" autocomplete="off"></label></div>
               <input type="hidden" name="_js" id="jsField" value="">
               <div class="fld">
-                <label>メールアドレス<span class="req">必須</span></label>
+                <label for="ckEmail">メールアドレス<span class="req">必須</span></label>
                 <input type="email" name="メール" id="ckEmail" placeholder="例）example@gmail.com" required>
               </div>
               <div class="fld">
-                <label>お名前<span class="opt">任意</span></label>
+                <label for="ckName">お名前<span class="opt">任意</span></label>
                 <input type="text" name="お名前" id="ckName" placeholder="ニックネームでもOK">
               </div>
               <label class="agree"><input type="checkbox" id="ckAgree" required><span><a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します<span class="req">必須</span></span></label>

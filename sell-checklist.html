@@ -98,7 +98,8 @@
   .foot p{font-size:10.5px;color:var(--muted);font-weight:700;line-height:1.7}
 
   /* ── 印刷 ── */
-  @page{size:A4;margin:0}
+  @page{size:A4;margin:12mm 0}
+  @page :first{margin-top:0}
   @media print{
     body{background:#fff}
     .sheet{max-width:none;margin:0;box-shadow:none}
